@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>FRAMEORA AI — Creative Director</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--line:#26364d;--text:#edf3fb;--muted:#9aabc1;--accent:#7dd3fc;--accent2:#a7f3d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1b3650 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{font-weight:850;letter-spacing:2px;font-size:19px}.brand span{color:var(--accent)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--accent2);font-size:12px}
+.hero{padding:28px 24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#172a40,#111c2c 65%);margin-bottom:18px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:9px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;margin-bottom:16px}.card h2{font-size:17px;margin:0 0 13px}.sub{color:var(--muted);font-size:13px;margin-top:-7px;margin-bottom:14px}
+label{display:block;color:#c6d3e3;font-size:12px;margin:12px 0 6px}select,input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#0d1726;color:var(--text);padding:11px;font:inherit;outline:none}textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--accent);color:#082033;font-weight:800;cursor:pointer}.btn.secondary{background:#22344a;color:var(--text);border:1px solid var(--line)}.btn:active{transform:scale(.98)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.tool{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:12px;background:#0d1726;border:1px solid var(--line);margin:8px 0}.tool strong{display:block}.tool small{color:var(--muted)}.priority{font-size:10px;color:var(--accent2);border:1px solid #315b57;border-radius:99px;padding:4px 8px}
+.output{display:none;margin-top:14px;background:#0d1726;border:1px solid #31516b;border-radius:14px;padding:16px}.output h3{margin:0 0 9px;color:var(--accent);font-size:18px}.output p{margin:7px 0;color:#d5e0ed}.output b{color:#fff}.output ul{padding-left:20px;margin:7px 0}.saved-item{padding:10px 0;border-bottom:1px solid var(--line);color:#d7e3f0}.saved-item:last-child{border:0}.note{font-size:12px;color:var(--muted);margin-top:14px}.tag{display:inline-block;background:#20364a;color:var(--accent);padding:4px 8px;border-radius:7px;font-size:11px;margin:2px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:22px 18px}.row{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">FRAMEORA<span>.</span> AI</div><div class="pill">PERSONAL CREATIVE DIRECTOR</div></header>
+<section class="hero"><div class="eyebrow">YOUR PRIVATE CREATIVE WORKSPACE</div><h1>सोचिए कम। बनाइए ज़्यादा।</h1><p>आपका अपना editing idea desk — Kdenlive और CapCut पर खास फोकस, साथ में शूट प्लान, motion ideas, sound design और storytelling अभ्यास।</p></section>
+<div class="grid">
+<section>
+<div class="card"><h2>नया क्रिएटिव आइडिया</h2><div class="sub">अपने अगले वीडियो के लिए एक पूरा कॉन्सेप्ट तैयार करें।</div>
+<div class="row"><div><label>किस तरह का कंटेंट?</label><select id="kind"><option value="cinematic">Cinematic Reel</option><option value="business">Local Business Promo</option><option value="setup">Creator / Setup Reel</option><option value="story">Storytelling Reel</option><option value="practice">Editing Practice</option><option value="faceless">Faceless Video</option></select></div><div><label>एडिटिंग सॉफ्टवेयर</label><select id="software"><option>Kdenlive</option><option>CapCut</option><option>दोनों</option><option>Premiere Pro</option><option>Final Cut Pro</option></select></div></div>
+<div class="row"><div><label>वीडियो की अवधि</label><select id="duration"><option>15–20 सेकंड</option><option>20–30 सेकंड</option><option>30–45 सेकंड</option><option>45–60 सेकंड</option></select></div><div><label>कठिनाई</label><select id="level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div></div>
+<label>कोई खास चीज़? (वैकल्पिक)</label><input id="extra" placeholder="जैसे: बिना चेहरा, रात में शूट, कपड़ों की दुकान">
+<div class="actions"><button class="btn" onclick="generate()">Generate Idea</button><button class="btn secondary" onclick="saveIdea()">Save Idea</button></div>
+<div class="output" id="output" aria-live="polite"></div>
+</div>
+<div class="card"><h2>आज की Editing Skill</h2><div class="sub">एक छोटी तकनीक सीखें और उसी दिन अभ्यास करें।</div><div id="skill"><b>Match Cut</b><p>एक शॉट के मूवमेंट या आकार को अगले शॉट के मूवमेंट/आकार से मिलाकर कट करें।</p><span class="tag">Kdenlive</span><span class="tag">CapCut</span></div><button class="btn secondary" onclick="nextSkill()">दूसरी तकनीक दिखाएँ</button></div>
+</section>
+<aside>
+<div class="card"><h2>Software Priority</h2><div class="sub">आपके काम के हिसाब से सीखने की प्राथमिकता।</div>
+<div class="tool"><div><strong>Kdenlive</strong><small>मुख्य एडिटिंग वर्कफ़्लो</small></div><span class="priority">TOP PRIORITY</span></div>
+<div class="tool"><div><strong>CapCut</strong><small>Reels, captions, fast edits</small></div><span class="priority">TOP PRIORITY</span></div>
+<div class="tool"><div><strong>Premiere Pro</strong><small>बाद में सीखने के लिए</small></div><span class="priority">SECONDARY</span></div>
+<div class="tool"><div><strong>Final Cut Pro</strong><small>बाद में सीखने के लिए</small></div><span class="priority">SECONDARY</span></div>
+</div>
+<div class="card"><h2>Saved Ideas</h2><div class="sub">आपके सेव किए हुए कॉन्सेप्ट इसी ब्राउज़र में रहेंगे।</div><div id="saved"><p class="note">अभी कोई आइडिया सेव नहीं है।</p></div><button class="btn secondary" onclick="clearSaved()">Saved ideas साफ़ करें</button></div>
+<div class="card"><h2>आगे का लक्ष्य</h2><p class="note">अगले वर्ज़न में AI API, इंटरनेट रिसर्च, रोज़ाना/हर घंटे ऑटो-आइडिया और नोटिफिकेशन जोड़े जा सकते हैं। इस शुरुआती वर्ज़न में आइडिया जनरेशन टेम्पलेट आधारित है; यह अभी बैकग्राउंड में खुद से नहीं चलता।</p></div>
+</aside>
+</div>
+<p class="note">FRAMEORA AI • Prototype 01 • आपकी प्राथमिकता: Kdenlive + CapCut</p>
+</main>
+<script>
+const ideas={
+cinematic:[["एक जगह, पाँच मूड","एक ही लोकेशन को पाँच अलग-अलग फ्रेम में शूट करें: establishing wide, detail close-up, foreground reveal, slow push-in और final hero shot.","पहले ambient sound रखें। हर कट को beat पर नहीं, movement पर रखें।","Kdenlive में keyframe से हल्का zoom और position animation; CapCut में keyframe + motion blur को subtle रखें।","लोकेशन की आवाज़ → low cinematic hit → music rise."],["Light to Story","खिड़की से आती रोशनी, दीवार की texture और किसी object के close-up से एक छोटी visual story बनाएं।","Shadow से शुरू करें, subject reveal करें, फिर wide frame पर खत्म करें।","Exposure/contrast को shots में consistent रखें; dissolve की जगह motivated hard cuts आज़माएँ।","Room tone, soft whoosh, final impact."]],
+business:[["दुकान की कहानी, विज्ञापन नहीं","दुकान का shutter, हाथों का काम, product details और ग्राहक के लिए तैयार final display दिखाएँ।","Wide exterior → hands close-up → product detail → owner/work moment → clean end frame.","Kdenlive में speed ramp के बजाय अलग-अलग shot lengths से rhythm बनाएं; CapCut में captions साफ़ रखें।","Natural shop ambience + 2–3 restrained transitions."],["एक Product, तीन Details","एक product को तीन उपयोगी details के जरिए दिखाएँ, बिना सीधे sales pitch के।","Texture macro, use-case, final clean hero shot.","Text को सिर्फ key benefit पर रखें; हर shot पर text न भरें।","Tap sounds, cloth/product foley, light beat."]],
+setup:[["The One-Person Studio","आपके desk setup और काम करने की प्रक्रिया को एक mini brand film की तरह दिखाएँ।","Laptop screen reflection → hand on mouse → timeline close-up → finished edit playback → FRAMEORA end card.","Kdenlive में screen recording के हिस्सों को crop/scale करें; CapCut में tight rhythmic cuts और clean text।","Keyboard clicks, mouse click, soft riser, final logo hit." ]],
+story:[["तीन शॉट की कहानी","एक साधारण object को कहानी का केंद्र बनाएं: शुरुआत में सवाल, बीच में बदलाव, अंत में reveal।","Object का close-up → उसे इस्तेमाल करते हुए hands → उसका नया context wide shot.","हर shot का उद्देश्य अलग हो; transition से कहानी छिपाने की कोशिश न करें।","तीनों shots में sound bridge रखें।"]],
+practice:[["Sound Design Only","एक 10–15 सेकंड का silent-looking sequence बनाएं जिसमें कहानी केवल sound से महसूस हो।","तीन close-up shots शूट करें और हर action की अलग आवाज़ रिकॉर्ड करें।","Kdenlive में audio tracks अलग रखें, gain balance करें और fades लगाएं; CapCut में volume keyframes आज़माएँ।","Foley, room tone, whoosh और एक final hit." ]],
+faceless:[["Hands Tell the Story","चेहरा दिखाए बिना किसी काम की पूरी प्रक्रिया को visual sequence में बदलें।","Top-down hands shot → side close-up → detail insert → finished result.","Match cut और consistent framing रखें; captions को छोटा और readable रखें।","Real action sounds + low background music."]]
+};
+const skills=[["Match Cut","एक शॉट के मूवमेंट या आकार को अगले शॉट से मिलाकर कट करें।","Kdenlive • CapCut"],["J-Cut / L-Cut","अगले सीन की आवाज़ पहले शुरू करें या पिछले सीन की आवाज़ अगले शॉट तक चलने दें।","Kdenlive • CapCut"],["Keyframe Easing","Position/scale keyframes के बीच गति को smooth करें; हर animation linear न रखें।","Kdenlive • CapCut"],["Audio Ducking","Voice या मुख्य sound आने पर background music का स्तर कम करें।","Kdenlive • CapCut"],["Mask Reveal","किसी object या movement के पीछे से text/दूसरा shot reveal करें।","CapCut • Kdenlive"],["Speed Ramping","एक ही clip में गति को धीरे-धीरे बदलकर movement पर जोर दें।","CapCut • Kdenlive"]];
+let current=null,skillIndex=0;
+function generate(){let k=document.getElementById('kind').value, s=document.getElementById('software').value, d=document.getElementById('duration').value, l=document.getElementById('level').value;let a=ideas[k][Math.floor(Math.random()*ideas[k].length)];current={title:a[0],kind:k,software:s,duration:d,level:l,story:a[1],shots:a[2],edit:a[3],sound:a[4],extra:document.getElementById('extra').value};let o=document.getElementById('output');o.style.display='block';o.innerHTML=`<h3>${current.title}</h3><p><b>Format:</b> ${d} • <b>Software:</b> ${s} • <b>Level:</b> ${l}</p><p><b>Concept:</b> ${a[1]}</p><p><b>Shot plan:</b> ${a[2]}</p><p><b>Editing direction:</b> ${a[3]}</p><p><b>Sound design:</b> ${a[4]}</p>${current.extra?`<p><b>Your note:</b> ${esc(current.extra)}</p>`:''}`;}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function saveIdea(){if(!current){alert('पहले Generate Idea दबाएँ।');return;}let arr=JSON.parse(localStorage.getItem('fo_saved')||'[]');arr.unshift(current);localStorage.setItem('fo_saved',JSON.stringify(arr.slice(0,30)));renderSaved();}
+function renderSaved(){let arr=JSON.parse(localStorage.getItem('fo_saved')||'[]');document.getElementById('saved').innerHTML=arr.length?arr.map((x,i)=>`<div class="saved-item"><b>${esc(x.title)}</b><br><small>${esc(x.software)} • ${esc(x.duration)}</small></div>`).join(''):'<p class="note">अभी कोई आइडिया सेव नहीं है।</p>';}
+function clearSaved(){if(confirm('सभी सेव किए हुए आइडिया हटाएँ?')){localStorage.removeItem('fo_saved');renderSaved();}}
+function nextSkill(){skillIndex=(skillIndex+1)%skills.length;let x=skills[skillIndex];document.getElementById('skill').innerHTML=`<b>${x[0]}</b><p>${x[1]}</p><span class="tag">${x[2]}</span>`;}
+renderSaved();
+</script></body></html>
